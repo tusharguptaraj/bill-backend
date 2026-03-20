@@ -5,12 +5,7 @@ exports.login = async (req, res) => {
   try {
     const { username, password } = req.body;
     
-    // DEBUG logs
-    console.log('=== LOGIN ATTEMPT ===');
-    console.log('Body received:', req.body);
-    console.log('Username:', username);
-    console.log('Password:', password);
-
+ 
     const usersCol = mongoose.connection.db.collection('users');
 
     const user = await usersCol.findOne({ 
@@ -18,8 +13,6 @@ exports.login = async (req, res) => {
       password: password,
       active: true
     });
-
-    console.log('User found:', user);
 
     if (!user) {
       return res.status(401).json({ message: 'Invalid credentials' });

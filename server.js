@@ -13,11 +13,7 @@ app.use(cors());
 app.use(express.json());
 
 // REQUEST LOGGER - har request yahan print hogi
-app.use((req, res, next) => {
-  console.log(`📨 ${req.method} ${req.url}`);
-  console.log('Body:', req.body);
-  next();
-});
+
 
 app.use('/api/auth',     require('./src/routes/auth.routes'));
 app.use('/api/bills',    require('./src/routes/bill.routes'));
